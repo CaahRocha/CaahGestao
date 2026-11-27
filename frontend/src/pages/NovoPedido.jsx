@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { pedidosService, produtosService, clientesService } from '../services/api';
 
@@ -32,6 +32,11 @@ export default function NovoPedido() {
 
   // Buscar sugestões de nomes avulsos conforme digita
   useEffect(() => {
+    // Se acabou de selecionar uma sugestão, não reabrir o dropdown
+    if (selecaoAvulsoRef.current) {
+      selecaoAvulsoRef.current = false;
+      return;
+    }
     if (nomeAvulso.length >= 2) {
       pedidosService.sugestoesAvulso(nomeAvulso)
         .then(setSugestoesAvulso)
@@ -59,6 +64,10 @@ export default function NovoPedido() {
     nome: '', codigo_barras: '', categoria_id: '', unidade: 'UN',
     preco_custo: '', preco_venda: '', estoque_atual: '', estoque_minimo: ''
   });
+
+  // Refs para evitar que o useEffect repopule o dropdown após seleção
+  const selecaoProdutoRef = useRef(false);
+  const selecaoAvulsoRef  = useRef(false);
 
   useEffect(() => {
     inicializar();
@@ -98,6 +107,11 @@ export default function NovoPedido() {
 
   // Busca de produtos em tempo real (nome, código interno ou código de barras)
   useEffect(() => {
+    // Se acabou de selecionar um produto, não reabrir o dropdown
+    if (selecaoProdutoRef.current) {
+      selecaoProdutoRef.current = false;
+      return;
+    }
     if (busca.length >= 2) {
       const filtrados = produtos.filter(p =>
         p.nome.toLowerCase().includes(busca.toLowerCase()) ||
@@ -111,6 +125,7 @@ export default function NovoPedido() {
   }, [busca, produtos]);
 
   const selecionarProduto = (produto) => {
+    selecaoProdutoRef.current = true; // bloqueia o useEffect de reabrir o dropdown
     setProdutoSelecionado(produto);
     setBusca(produto.nome);
     setProdutosBuscados([]);
@@ -431,6 +446,7 @@ export default function NovoPedido() {
                             <div
                               key={i}
                               onMouseDown={() => {
+                                selecaoAvulsoRef.current = true; // bloqueia o useEffect
                                 setNomeAvulso(s.nome);
                                 setPrecoAvulso(s.preco.toString());
                                 setSugestoesAvulso([]);
