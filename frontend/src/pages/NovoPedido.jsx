@@ -73,7 +73,12 @@ export default function NovoPedido() {
         navigate(`/pedidos/${novo.id}`, { replace: true });
       }
     } catch (err) {
-      setErro(err.message);
+      if (err.message === 'licenca_expirada') return;
+      if (err.message?.includes('fetch') || err.message?.includes('Failed')) {
+        setErro('Servidor offline. Verifique se o INICIAR.bat está rodando.');
+      } else {
+        setErro(err.message || 'Erro ao carregar pedido');
+      }
     } finally {
       setCarregando(false);
     }
