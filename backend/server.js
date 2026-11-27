@@ -11,6 +11,25 @@ app.use(express.json());
 // Inicializar banco de dados e criar tabelas
 require('./src/database/schema');
 
+// Verificar licença ao iniciar
+const db = require('./src/models/db');
+const licencaConfig = db.prepare("SELECT valor FROM configuracoes WHERE chave = 'licenca_expira'").get();
+const licencaAtiva = licencaConfig && new Date(licencaConfig.valor + 'T23:59:59') > new Date();
+const licencaExpirada = licencaConfig && !licencaAtiva;
+
+if (licencaExpirada) {
+  console.log('');
+  console.log('  ==========================================');
+  console.log('  ❌  LICENÇA EXPIRADA!');
+  console.log(`     Expirou em: ${licencaConfig.valor}`);
+  console.log('');
+  console.log('  O sistema está bloqueado.');
+  console.log('  Execute RENOVAR.bat para reativar.');
+  console.log('  Contato: (11) 98507-9997');
+  console.log('  ==========================================');
+  console.log('');
+}
+
 // Middleware de verificação de licença (antes das rotas protegidas)
 const { verificarLicenca } = require('./src/middleware/licenca');
 
