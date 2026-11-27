@@ -32,7 +32,12 @@ const request = async (method, url, body = null) => {
     throw new Error('sessao_expirada');
   }
 
-  const data = await response.json();
+  const data = await response.clone().json().catch(async () => {
+    // Se a resposta não for JSON (ex: erro 500 retornou HTML)
+    const text = await response.text();
+    console.error('Resposta não-JSON do servidor:', text.substring(0, 200));
+    throw new Error('Erro no servidor. Reinicie o INICIAR.bat e tente novamente.');
+  });
 
   if (!response.ok) {
     throw new Error(data.erro || 'Erro na requisição');
