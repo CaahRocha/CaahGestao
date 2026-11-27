@@ -24,6 +24,14 @@ const request = async (method, url, body = null) => {
     throw new Error('licenca_expirada');
   }
 
+  // Token expirado — redireciona para login
+  if (response.status === 401) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+    window.location.href = '/login';
+    throw new Error('sessao_expirada');
+  }
+
   const data = await response.json();
 
   if (!response.ok) {

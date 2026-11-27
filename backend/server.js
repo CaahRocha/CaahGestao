@@ -52,8 +52,25 @@ app.use('/api/configuracoes', require('./src/routes/configuracoes'));
 
 // Servir o frontend (build do React/Vite)
 const frontendDist = path.join(__dirname, '../frontend/dist');
-app.use(express.static(frontendDist));
+
+// index.html nunca deve ser cacheado (garante que o JS mais recente seja carregado)
+app.get('/', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  res.sendFile(path.join(frontendDist, 'index.html'));
+});
+
+app.use(express.static(frontendDist, {
+  setHeaders: (res, filePath) => {
+    // Assets com hash no nome podem ter cache longo
+    // index.html nunca tem cache
+    if (filePath.endsWith('index.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+  }
+}));
+
 app.get('*', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(frontendDist, 'index.html'));
 });
 
