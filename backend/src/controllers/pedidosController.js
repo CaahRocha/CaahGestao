@@ -246,12 +246,15 @@ const atualizarTotal = (pedidoId) => {
   db.prepare('UPDATE pedidos SET total = ? WHERE id = ?').run(resultado.total, pedidoId);
 };
 
-// Sugestões de nomes para item avulso (baseado em itens avulsos anteriores)
+// Sugestões de nomes para item avulso (histórico avulso + produtos do catálogo)
 const sugestoesAvulso = (req, res) => {
   const { q } = req.query;
   if (!q || q.trim().length < 1) return res.json([]);
 
-  const sugestoes = db.prepare(`
+  const termo = `%${q.trim()}%`;
+
+  // 1. Itens avulsos já usados antes (aparecem primeiro)
+  const avulsos = db.prepare(`
     SELECT nome_produto as nome, preco_unitario as preco
     FROM pedido_itens
     WHERE produto_id IS NULL
@@ -259,10 +262,20 @@ const sugestoesAvulso = (req, res) => {
       AND nome_produto IS NOT NULL
     GROUP BY nome_produto
     ORDER BY MAX(rowid) DESC
-    LIMIT 8
-  `).all(`%${q.trim()}%`);
+    LIMIT 5
+  `).all(termo);
 
-  res.json(sugestoes);
+  // 2. Produtos do catálogo que batem com a busca
+  const nomesJaListados = new Set(avulsos.map(a => a.nome.toLowerCase()));
+  const produtos = db.prepare(`
+    SELECT nome, preco_venda as preco
+    FROM produtos
+    WHERE nome LIKE ? AND ativo = 1
+    ORDER BY nome
+    LIMIT 5
+  `).all(termo).filter(p => !nomesJaListados.has(p.nome.toLowerCase()));
+
+  res.json([...avulsos, ...produtos].slice(0, 8));
 };
 
 module.exports = { listar, buscarPorId, criar, adicionarItem, removerItem, fechar, cancelar, sugestoesAvulso };
