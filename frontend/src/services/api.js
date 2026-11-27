@@ -92,6 +92,7 @@ export const clientesService = {
 
 // ==================== PEDIDOS ====================
 export const pedidosService = {
+  sugestoesAvulso: (q) => api.get(`/pedidos/avulsos/sugestoes?q=${encodeURIComponent(q)}`),
   listar: (params = {}) => {
     const query = new URLSearchParams(params).toString();
     return api.get(`/pedidos${query ? '?' + query : ''}`);

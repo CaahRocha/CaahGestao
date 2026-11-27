@@ -28,6 +28,18 @@ export default function NovoPedido() {
   const [nomeAvulso, setNomeAvulso] = useState('');
   const [qtdAvulso, setQtdAvulso] = useState(1);
   const [precoAvulso, setPrecoAvulso] = useState('');
+  const [sugestoesAvulso, setSugestoesAvulso] = useState([]);
+
+  // Buscar sugestões de nomes avulsos conforme digita
+  useEffect(() => {
+    if (nomeAvulso.length >= 2) {
+      pedidosService.sugestoesAvulso(nomeAvulso)
+        .then(setSugestoesAvulso)
+        .catch(() => setSugestoesAvulso([]));
+    } else {
+      setSugestoesAvulso([]);
+    }
+  }, [nomeAvulso]);
 
   // Modal fechar pedido
   const [modalFechar, setModalFechar] = useState(false);
@@ -398,15 +410,47 @@ export default function NovoPedido() {
                     Adicione um item que não está cadastrado no sistema. Informe o nome, quantidade e preço.
                   </p>
                   <div className="form-row-3">
-                    <div className="form-group" style={{ gridColumn: 'span 1' }}>
+                    <div className="form-group" style={{ gridColumn: 'span 1', position: 'relative' }}>
                       <label className="form-label">Nome do Item *</label>
                       <input
                         className="form-control"
                         value={nomeAvulso}
                         onChange={e => setNomeAvulso(e.target.value)}
                         placeholder="Ex: Cerveja Brahma 350ml"
+                        autoComplete="off"
                         autoFocus
                       />
+                      {/* Dropdown de sugestões */}
+                      {sugestoesAvulso.length > 0 && (
+                        <div style={{
+                          position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 10,
+                          background: 'white', border: '1px solid var(--border)', borderRadius: 'var(--radius)',
+                          boxShadow: 'var(--shadow-md)', maxHeight: '220px', overflowY: 'auto', marginTop: '2px'
+                        }}>
+                          {sugestoesAvulso.map((s, i) => (
+                            <div
+                              key={i}
+                              onMouseDown={() => {
+                                setNomeAvulso(s.nome);
+                                setPrecoAvulso(s.preco.toString());
+                                setSugestoesAvulso([]);
+                              }}
+                              style={{
+                                padding: '10px 14px', cursor: 'pointer',
+                                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                                borderBottom: '1px solid var(--border)', userSelect: 'none'
+                              }}
+                              onMouseEnter={e => e.currentTarget.style.background = 'var(--primary-light)'}
+                              onMouseLeave={e => e.currentTarget.style.background = 'white'}
+                            >
+                              <span style={{ fontSize: '13px', fontWeight: 500 }}>{s.nome}</span>
+                              <span style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 600 }}>
+                                R$ {s.preco.toFixed(2).replace('.', ',')}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     <div className="form-group">
                       <label className="form-label">Quantidade *</label>

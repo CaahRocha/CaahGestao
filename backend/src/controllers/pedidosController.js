@@ -246,4 +246,23 @@ const atualizarTotal = (pedidoId) => {
   db.prepare('UPDATE pedidos SET total = ? WHERE id = ?').run(resultado.total, pedidoId);
 };
 
-module.exports = { listar, buscarPorId, criar, adicionarItem, removerItem, fechar, cancelar };
+// Sugestões de nomes para item avulso (baseado em itens avulsos anteriores)
+const sugestoesAvulso = (req, res) => {
+  const { q } = req.query;
+  if (!q || q.trim().length < 1) return res.json([]);
+
+  const sugestoes = db.prepare(`
+    SELECT nome_produto as nome, preco_unitario as preco
+    FROM pedido_itens
+    WHERE produto_id IS NULL
+      AND nome_produto LIKE ?
+      AND nome_produto IS NOT NULL
+    GROUP BY nome_produto
+    ORDER BY MAX(rowid) DESC
+    LIMIT 8
+  `).all(`%${q.trim()}%`);
+
+  res.json(sugestoes);
+};
+
+module.exports = { listar, buscarPorId, criar, adicionarItem, removerItem, fechar, cancelar, sugestoesAvulso };
