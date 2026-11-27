@@ -769,9 +769,10 @@ export default function NovoPedido() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   {[
                     { value: 'dinheiro', label: '💵 Dinheiro' },
-                    { value: 'pix',     label: '📲 PIX' },
-                    { value: 'cartao',  label: '💳 Cartão' },
-                    { value: 'fiado',   label: '📋 Fiado' }
+                    { value: 'pix',      label: '📲 PIX' },
+                    { value: 'debito',   label: '💳 Débito' },
+                    { value: 'credito',  label: '💳 Crédito' },
+                    { value: 'fiado',    label: '📋 Fiado' }
                   ].map(op => (
                     <button
                       key={op.value}

@@ -137,8 +137,13 @@ export default function Relatorios() {
                   </div>
                   <div className="stat-card">
                     <div className="stat-card-icon">💳</div>
-                    <div className="stat-card-value">{formatarMoeda(vendas.resumo.total_cartao)}</div>
-                    <div className="stat-card-label">Cartão</div>
+                    <div className="stat-card-value">{formatarMoeda(vendas.resumo.total_debito)}</div>
+                    <div className="stat-card-label">Débito</div>
+                  </div>
+                  <div className="stat-card">
+                    <div className="stat-card-icon">💳</div>
+                    <div className="stat-card-value">{formatarMoeda(vendas.resumo.total_credito)}</div>
+                    <div className="stat-card-label">Crédito</div>
                   </div>
                   <div className="stat-card">
                     <div className="stat-card-icon">📋</div>

@@ -47,7 +47,9 @@ const enviarRelatorioDia = async (data = null) => {
       COALESCE(SUM(total), 0) as total,
       COALESCE(SUM(CASE WHEN forma_pagamento = 'dinheiro' THEN total ELSE 0 END), 0) as dinheiro,
       COALESCE(SUM(CASE WHEN forma_pagamento = 'pix'      THEN total ELSE 0 END), 0) as pix,
-      COALESCE(SUM(CASE WHEN forma_pagamento = 'cartao'   THEN total ELSE 0 END), 0) as cartao,
+      COALESCE(SUM(CASE WHEN forma_pagamento IN ('cartao','debito','credito') THEN total ELSE 0 END), 0) as cartao,
+      COALESCE(SUM(CASE WHEN forma_pagamento = 'debito'   THEN total ELSE 0 END), 0) as debito,
+      COALESCE(SUM(CASE WHEN forma_pagamento = 'credito'  THEN total ELSE 0 END), 0) as credito,
       COALESCE(SUM(CASE WHEN forma_pagamento = 'fiado'    THEN total ELSE 0 END), 0) as fiado_vendas
     FROM pedidos
     WHERE status = 'fechado' AND DATE(created_at) = ?

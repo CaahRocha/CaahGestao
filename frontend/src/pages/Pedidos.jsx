@@ -7,9 +7,11 @@ const formatarData = (d) => new Date(d).toLocaleString('pt-BR', { day: '2-digit'
 
 const PAGAMENTOS = {
   dinheiro: { label: 'Dinheiro', badge: 'badge-success' },
-  pix: { label: 'PIX', badge: 'badge-info' },
-  cartao: { label: 'Cartão', badge: 'badge-gray' },
-  fiado: { label: 'Fiado', badge: 'badge-danger' }
+  pix:      { label: 'PIX',     badge: 'badge-info' },
+  cartao:   { label: 'Cartão',  badge: 'badge-gray' },
+  debito:   { label: 'Débito',  badge: 'badge-gray' },
+  credito:  { label: 'Crédito', badge: 'badge-warning' },
+  fiado:    { label: 'Fiado',   badge: 'badge-danger' }
 };
 
 const STATUS = {

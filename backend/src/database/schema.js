@@ -201,6 +201,31 @@ const migracoes = () => {
     console.log('✅ Migração: coluna codigo_barras adicionada.');
   } catch (e) { /* coluna já existe */ }
 
+  // Migração: adicionar débito e crédito como formas de pagamento
+  try {
+    const tbl = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='pedidos'").get();
+    if (tbl && !tbl.sql.includes('debito')) {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS pedidos_novo (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          cliente_id INTEGER,
+          usuario_id INTEGER NOT NULL,
+          status TEXT DEFAULT 'aberto' CHECK(status IN ('aberto', 'fechado', 'cancelado')),
+          total REAL DEFAULT 0,
+          forma_pagamento TEXT CHECK(forma_pagamento IN ('dinheiro','pix','cartao','debito','credito','fiado')),
+          observacao TEXT,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+          FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+        )
+      `);
+      db.exec('INSERT INTO pedidos_novo SELECT * FROM pedidos');
+      db.exec('DROP TABLE pedidos');
+      db.exec('ALTER TABLE pedidos_novo RENAME TO pedidos');
+      console.log('✅ Migração: débito e crédito adicionados nas formas de pagamento.');
+    }
+  } catch (e) { console.log('Migração debito/credito:', e.message); }
+
   // Tabela de configurações do sistema
   db.exec(`
     CREATE TABLE IF NOT EXISTS configuracoes (

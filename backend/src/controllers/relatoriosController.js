@@ -13,7 +13,9 @@ const vendas = (req, res) => {
       COALESCE(SUM(total), 0) as total_vendas,
       COALESCE(SUM(CASE WHEN forma_pagamento = 'dinheiro' THEN total ELSE 0 END), 0) as total_dinheiro,
       COALESCE(SUM(CASE WHEN forma_pagamento = 'pix' THEN total ELSE 0 END), 0) as total_pix,
-      COALESCE(SUM(CASE WHEN forma_pagamento = 'cartao' THEN total ELSE 0 END), 0) as total_cartao,
+      COALESCE(SUM(CASE WHEN forma_pagamento IN ('cartao','debito','credito') THEN total ELSE 0 END), 0) as total_cartao,
+      COALESCE(SUM(CASE WHEN forma_pagamento = 'debito' THEN total ELSE 0 END), 0) as total_debito,
+      COALESCE(SUM(CASE WHEN forma_pagamento = 'credito' THEN total ELSE 0 END), 0) as total_credito,
       COALESCE(SUM(CASE WHEN forma_pagamento = 'fiado' THEN total ELSE 0 END), 0) as total_fiado
     FROM pedidos
     WHERE status = 'fechado'
