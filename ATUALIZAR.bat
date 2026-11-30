@@ -1,5 +1,5 @@
 @echo off
-title Atualizando Sistema Distribuidoras
+title Atualizando ControleMais
 color 0A
 echo.
 echo  ==========================================

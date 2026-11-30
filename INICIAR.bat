@@ -3,7 +3,7 @@ title Sistema Distribuidoras
 color 0A
 echo.
 echo  ==========================================
-echo    Sistema Distribuidoras - Iniciando...
+echo    ControleMais - Iniciando...
 echo  ==========================================
 echo.
 

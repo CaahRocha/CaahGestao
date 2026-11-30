@@ -80,7 +80,7 @@ const PORT = process.env.PORT || 3001;
 app.listen(PORT, '0.0.0.0', () => {
   console.log('');
   console.log('==========================================');
-  console.log('  ✅ Sistema Distribuidoras iniciado!');
+  console.log('  ✅ ControleMais iniciado!');
   console.log(`  🌐 Acesse: http://localhost:${PORT}`);
   console.log('==========================================');
   console.log('');
