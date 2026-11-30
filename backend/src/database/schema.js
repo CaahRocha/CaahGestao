@@ -203,28 +203,47 @@ const migracoes = () => {
 
   // Migração: adicionar débito e crédito como formas de pagamento
   try {
+    // Verificar se a migração já foi feita
     const tbl = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='pedidos'").get();
-    if (tbl && !tbl.sql.includes('debito')) {
+
+    // Checar se pedidos_novo existe (migração incompleta anterior)
+    const tblNovo = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='pedidos_novo'").get();
+    if (tblNovo && !tbl) {
+      // Renomear pedidos_novo para pedidos (completar migração anterior)
+      db.pragma('foreign_keys = OFF');
+      db.exec('ALTER TABLE pedidos_novo RENAME TO pedidos');
+      db.pragma('foreign_keys = ON');
+      console.log('✅ Migração recuperada: pedidos_novo → pedidos');
+    } else if (tblNovo && tbl) {
+      // Ambos existem, dropar o novo
+      db.pragma('foreign_keys = OFF');
+      db.exec('DROP TABLE pedidos_novo');
+      db.pragma('foreign_keys = ON');
+    }
+
+    // Verificar se ainda precisa migrar (sem debito no schema)
+    const tblAtual = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='pedidos'").get();
+    if (tblAtual && !tblAtual.sql.includes('debito')) {
+      db.pragma('foreign_keys = OFF');
       db.exec(`
-        CREATE TABLE IF NOT EXISTS pedidos_novo (
+        CREATE TABLE pedidos_v2 (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           cliente_id INTEGER,
           usuario_id INTEGER NOT NULL,
-          status TEXT DEFAULT 'aberto' CHECK(status IN ('aberto', 'fechado', 'cancelado')),
+          status TEXT DEFAULT 'aberto',
           total REAL DEFAULT 0,
-          forma_pagamento TEXT CHECK(forma_pagamento IN ('dinheiro','pix','cartao','debito','credito','fiado')),
+          forma_pagamento TEXT,
           observacao TEXT,
-          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-          FOREIGN KEY (cliente_id) REFERENCES clientes(id),
-          FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )
       `);
-      db.exec('INSERT INTO pedidos_novo SELECT * FROM pedidos');
+      db.exec('INSERT INTO pedidos_v2 SELECT id,cliente_id,usuario_id,status,total,forma_pagamento,observacao,created_at FROM pedidos');
       db.exec('DROP TABLE pedidos');
-      db.exec('ALTER TABLE pedidos_novo RENAME TO pedidos');
-      console.log('✅ Migração: débito e crédito adicionados nas formas de pagamento.');
+      db.exec('ALTER TABLE pedidos_v2 RENAME TO pedidos');
+      db.pragma('foreign_keys = ON');
+      console.log('✅ Migração: débito e crédito habilitados.');
     }
-  } catch (e) { console.log('Migração debito/credito:', e.message); }
+  } catch (e) { console.log('Migração debito/credito erro:', e.message); db.pragma('foreign_keys = ON'); }
 
   // Tabela de configurações do sistema
   db.exec(`
