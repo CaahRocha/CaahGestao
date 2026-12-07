@@ -1,9 +1,9 @@
 @echo off
-title Sistema Distribuidoras
+title Caah Gestao - Iniciando
 color 0A
 echo.
 echo  ==========================================
-echo    ControleMais - Iniciando...
+echo    Caah Gestao - Iniciando...
 echo  ==========================================
 echo.
 

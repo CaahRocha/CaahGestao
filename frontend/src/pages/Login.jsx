@@ -33,7 +33,7 @@ export default function Login() {
       <div className="login-card">
         <div className="login-header">
           <img src="/logo.svg" alt="Logo Distribuidora" style={{ width: '90px', height: '90px', marginBottom: '12px' }} />
-          <h1 className="login-title">ControleMais</h1>
+          <h1 className="login-title">Caah Gestão</h1>
           <p className="login-subtitle">Mais controle para o seu comércio</p>
         </div>
 

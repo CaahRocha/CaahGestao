@@ -17,7 +17,7 @@ export function Sidebar() {
       <div className="sidebar-header">
         <img src="/logo.svg" alt="Logo" style={{ width: '44px', height: '44px', flexShrink: 0 }} />
         <div>
-          <h1 className="sidebar-title">ControleMais</h1>
+          <h1 className="sidebar-title">Caah Gestão</h1>
           <p className="sidebar-subtitle">Sistema de Gestão</p>
         </div>
       </div>
