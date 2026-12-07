@@ -1,26 +1,26 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Caah Gestão | Sistema de GestÃ£o Comercial</title>
-  <meta name="description" content="Sistema completo para pequenos comÃ©rcios. Controle pedidos, estoque, fiado e caixa. R$ 39,99/mÃªs com suporte incluso."/>
+  <title>Caah Gestão | Sistema de Gestão Comercial</title>
+  <meta name="description" content="Sistema completo para pequenos comércios. Controle pedidos, estoque, fiado e caixa. R$ 39,99/mês com suporte incluso."/>
 
-  <!-- Open Graph â€” preview no WhatsApp, Instagram e redes sociais -->
+  <!-- Open Graph — preview no WhatsApp, Instagram e redes sociais -->
   <meta property="og:type"        content="website"/>
-  <meta property="og:url"         content="https://caahrocha.github.io/Caah Gestão/"/>
-  <meta property="og:title"       content="Caah Gestão â€” R$39,99/mÃªs"/>
-  <meta property="og:description" content="Chega de caderno! Controle pedidos, estoque, fiado e caixa. Para qualquer comÃ©rcio. Funciona sem internet."/>
-  <meta property="og:image"       content="https://caahrocha.github.io/Caah Gestão/og-image.png"/>
+  <meta property="og:url"         content="https://caahrocha.github.io/controlemais/"/>
+  <meta property="og:title"       content="Caah Gestão — R$39,99/mês"/>
+  <meta property="og:description" content="Chega de caderno! Controle pedidos, estoque, fiado e caixa. Para qualquer comércio. Funciona sem internet."/>
+  <meta property="og:image"       content="https://caahrocha.github.io/controlemais/og-image.png"/>
   <meta property="og:image:width"  content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:locale"      content="pt_BR"/>
 
-  <!-- WhatsApp usa essas tambÃ©m -->
+  <!-- WhatsApp usa essas também -->
   <meta name="twitter:card"        content="summary_large_image"/>
-  <meta name="twitter:title"       content="Caah Gestão â€” R$39,99/mÃªs"/>
-  <meta name="twitter:description" content="Chega de caderno! Controle pedidos, estoque, fiado e caixa. Para qualquer comÃ©rcio."/>
-  <meta name="twitter:image"       content="https://caahrocha.github.io/Caah Gestão/og-image.png"/>
+  <meta name="twitter:title"       content="Caah Gestão — R$39,99/mês"/>
+  <meta name="twitter:description" content="Chega de caderno! Controle pedidos, estoque, fiado e caixa. Para qualquer comércio."/>
+  <meta name="twitter:image"       content="https://caahrocha.github.io/controlemais/og-image.png"/>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
 
@@ -40,13 +40,13 @@
     html{scroll-behavior:smooth;}
     body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
 
-    /* â”€â”€ utilitÃ¡rios â”€â”€ */
+    /* ── utilitários ── */
     .container{max-width:1000px;margin:0 auto;padding:0 20px;}
     .neon-green{color:var(--green);text-shadow:0 0 12px var(--green);}
     .neon-cyan {color:var(--cyan); text-shadow:0 0 12px var(--cyan);}
     .neon-yellow{color:var(--yellow);text-shadow:0 0 10px var(--yellow);}
 
-    /* â”€â”€ NAV â”€â”€ */
+    /* ── NAV ── */
     nav{
       position:sticky;top:0;z-index:100;
       background:rgba(7,16,29,.92);
@@ -66,7 +66,7 @@
     }
     .nav-btn:hover{box-shadow:0 0 24px rgba(57,255,20,.65);}
 
-    /* â”€â”€ HERO â”€â”€ */
+    /* ── HERO ── */
     .hero{
       padding:80px 20px 90px;text-align:center;
       background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,86,219,.22) 0%, transparent 70%);
@@ -112,7 +112,7 @@
     }
     .btn-secondary:hover{background:rgba(0,212,255,.08);border-color:var(--cyan);}
 
-    /* â”€â”€ SEÃ‡ÃƒO GENÃ‰RICA â”€â”€ */
+    /* ── SEÇÃO GENÉRICA ── */
     section{padding:70px 20px;}
     .section-label{
       display:inline-block;
@@ -124,7 +124,7 @@
     h2.section-title{font-size:clamp(24px,4vw,36px);font-weight:800;color:var(--white);margin-bottom:10px;}
     p.section-sub{font-size:15px;color:var(--muted);margin-bottom:48px;}
 
-    /* â”€â”€ DOR â”€â”€ */
+    /* ── DOR ── */
     .dor{background:var(--bg2);}
     .dor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
     .dor-card{
@@ -135,7 +135,7 @@
     .dor-card strong{display:block;font-size:14px;color:var(--white);margin-bottom:6px;}
     .dor-card p{font-size:13px;color:var(--muted);}
 
-    /* â”€â”€ FEATURES â”€â”€ */
+    /* ── FEATURES ── */
     .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
     .feat-card{
       background:var(--card);border:1px solid var(--border);
@@ -150,7 +150,7 @@
     .feat-card h3{font-size:15px;color:var(--white);margin-bottom:6px;font-weight:700;}
     .feat-card p{font-size:13px;color:var(--muted);}
 
-    /* â”€â”€ COMO FUNCIONA â”€â”€ */
+    /* ── COMO FUNCIONA ── */
     .how{background:var(--bg2);}
     .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
     .step{
@@ -169,7 +169,7 @@
     .step h3{font-size:15px;color:var(--white);margin-bottom:8px;font-weight:700;}
     .step p{font-size:13px;color:var(--muted);}
 
-    /* â”€â”€ PREÃ‡O â”€â”€ */
+    /* ── PREÇO ── */
     .preco-wrapper{
       max-width:460px;margin:0 auto;
       background:var(--card);
@@ -191,7 +191,7 @@
     .preco-lista li span.check{color:var(--green);font-size:16px;font-weight:700;}
     .preco-lista li span.check-cyan{color:var(--cyan);font-size:16px;font-weight:700;}
 
-    /* â”€â”€ SUPORTE â”€â”€ */
+    /* ── SUPORTE ── */
     .suporte{background:var(--bg2);}
     .suporte-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
     .suporte-card{
@@ -202,7 +202,7 @@
     .suporte-card h3{font-size:15px;color:var(--white);margin-bottom:6px;font-weight:700;}
     .suporte-card p{font-size:13px;color:var(--muted);}
 
-    /* â”€â”€ CTA â”€â”€ */
+    /* ── CTA ── */
     .cta-section{
       background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(26,86,219,.18) 0%, transparent 70%);
       text-align:center;
@@ -222,7 +222,7 @@
     .whats-btn:hover{box-shadow:0 0 36px rgba(37,211,102,.55);transform:translateY(-2px);}
     .cta-hint{font-size:12px;color:var(--muted);}
 
-    /* â”€â”€ FOOTER â”€â”€ */
+    /* ── FOOTER ── */
     footer{
       background:#050d14;border-top:1px solid rgba(255,255,255,.06);
       text-align:center;padding:28px 20px;
@@ -236,39 +236,80 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    <img src="logo.jpeg" alt="Caah Gestão" style="width:40px;height:40px;object-fit:contain;border-radius:8px;">
-    <span>Caah Gestão</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <defs>
+        <filter id="gG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="gB" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="gY" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="43" y="10" width="10" height="6" rx="2" fill="none" stroke="#39ff14" stroke-width="2.5" filter="url(#gG)"/>
+      <line x1="48" y1="16" x2="48" y2="30" stroke="#39ff14" stroke-width="2.5" filter="url(#gG)" stroke-linecap="round"/>
+      <path d="M48 30 Q36 38 33 54" fill="none" stroke="#39ff14" stroke-width="2.5" stroke-linecap="round" filter="url(#gG)"/>
+      <path d="M48 30 Q60 38 63 54" fill="none" stroke="#39ff14" stroke-width="2.5" stroke-linecap="round" filter="url(#gG)"/>
+      <line x1="33" y1="54" x2="33" y2="94" stroke="#39ff14" stroke-width="2.5" filter="url(#gG)" stroke-linecap="round"/>
+      <line x1="63" y1="54" x2="63" y2="94" stroke="#39ff14" stroke-width="2.5" filter="url(#gG)" stroke-linecap="round"/>
+      <line x1="33" y1="94" x2="63" y2="94" stroke="#39ff14" stroke-width="2.5" filter="url(#gG)" stroke-linecap="round"/>
+      <rect x="38" y="64" width="20" height="14" rx="2" fill="none" stroke="#39ff14" stroke-width="1.8" filter="url(#gG)"/>
+      <path d="M72 36 L72 96 L98 96 L98 36 Z" fill="none" stroke="#00d4ff" stroke-width="2.5" stroke-linejoin="round" filter="url(#gB)"/>
+      <path d="M98 50 C112 50 112 82 98 82" fill="none" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" filter="url(#gB)"/>
+      <path d="M70 36 Q77 24 85 34 Q92 22 100 36" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" filter="url(#gB)"/>
+      <line x1="10" y1="22" x2="16" y2="14" stroke="#ffe44d" stroke-width="2" stroke-linecap="round" filter="url(#gY)"/>
+      <line x1="14" y1="30" x2="22" y2="28" stroke="#ffe44d" stroke-width="2" stroke-linecap="round" filter="url(#gY)"/>
+      <line x1="10" y1="38" x2="18" y2="40" stroke="#ffe44d" stroke-width="1.5" stroke-linecap="round" filter="url(#gY)"/>
+    </svg>
+    <span>Caah Gest�o</span>
   </div>
-  <a href="https://wa.me/5511985079997?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20sistema!" class="nav-btn">ðŸ’¬ Fale conosco</a>
+  <a href="https://wa.me/5511985079997?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20sistema!" class="nav-btn">💬 Fale conosco</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="container">
     <div class="hero-icon">
-      <img src="logo.jpeg" alt="Caah Gestão" style="width:110px;height:110px;object-fit:contain;border-radius:16px;box-shadow:0 0 30px rgba(255,255,255,.15);">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <filter id="hgG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="hgB" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="hgY" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect width="120" height="120" fill="#07101d" rx="22"/>
+        <rect x="43" y="10" width="10" height="6" rx="2" fill="none" stroke="#39ff14" stroke-width="3" filter="url(#hgG)"/>
+        <line x1="48" y1="16" x2="48" y2="30" stroke="#39ff14" stroke-width="3" filter="url(#hgG)" stroke-linecap="round"/>
+        <path d="M48 30 Q36 38 33 54" fill="none" stroke="#39ff14" stroke-width="3" stroke-linecap="round" filter="url(#hgG)"/>
+        <path d="M48 30 Q60 38 63 54" fill="none" stroke="#39ff14" stroke-width="3" stroke-linecap="round" filter="url(#hgG)"/>
+        <line x1="33" y1="54" x2="33" y2="94" stroke="#39ff14" stroke-width="3" filter="url(#hgG)" stroke-linecap="round"/>
+        <line x1="63" y1="54" x2="63" y2="94" stroke="#39ff14" stroke-width="3" filter="url(#hgG)" stroke-linecap="round"/>
+        <line x1="33" y1="94" x2="63" y2="94" stroke="#39ff14" stroke-width="3" filter="url(#hgG)" stroke-linecap="round"/>
+        <rect x="38" y="64" width="20" height="14" rx="2" fill="none" stroke="#39ff14" stroke-width="2" filter="url(#hgG)"/>
+        <path d="M72 36 L72 96 L98 96 L98 36 Z" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linejoin="round" filter="url(#hgB)"/>
+        <path d="M98 50 C112 50 112 82 98 82" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round" filter="url(#hgB)"/>
+        <path d="M70 36 Q77 24 85 34 Q92 22 100 36" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" filter="url(#hgB)"/>
+        <line x1="10" y1="22" x2="16" y2="14" stroke="#ffe44d" stroke-width="2.5" stroke-linecap="round" filter="url(#hgY)"/>
+        <line x1="14" y1="30" x2="22" y2="28" stroke="#ffe44d" stroke-width="2.5" stroke-linecap="round" filter="url(#hgY)"/>
+        <line x1="10" y1="38" x2="18" y2="40" stroke="#ffe44d" stroke-width="2" stroke-linecap="round" filter="url(#hgY)"/>
+      </svg>
     </div>
-    <h1>Chega de caderno.<br><span class="neon-green">Seu comÃ©rcio</span> no digital.</h1>
-    <p>Sistema completo para controlar pedidos, estoque, fiado e caixa. Para distribuidoras, mercados, lanchonetes e lojinhas. Funciona offline e por apenas <strong style="color:var(--yellow)">R$ 39,99/mÃªs</strong>.</p>
+    <h1>Chega de caderno.<br><span class="neon-green">Seu comércio</span> no digital.</h1>
+    <p>Sistema completo para controlar pedidos, estoque, fiado e caixa. Para distribuidoras, mercados, lanchonetes e lojinhas. Funciona offline e por apenas <strong style="color:var(--yellow)">R$ 39,99/mês</strong>.</p>
     <div class="hero-btns">
       <a href="https://youtu.be/G_fOsaz_J24" target="_blank" rel="noreferrer" class="btn-primary">
-        â–¶ï¸ Ver demonstraÃ§Ã£o
+        ▶️ Ver demonstração
       </a>
-      <a href="#preco" class="btn-secondary">Ver planos e preÃ§os</a>
+      <a href="#preco" class="btn-secondary">Ver planos e preços</a>
     </div>  </div>
 </section>
 
 <!-- DOR -->
 <section class="dor">
   <div class="container" style="text-align:center;">
-    <span class="section-label">ðŸ˜© O problema</span>
-    <h2 class="section-title">Seu comÃ©rcio ainda sofre com isso?</h2>
-    <p class="section-sub">Mercado, lojinha, distribuidora, restaurante â€” o caderno gera prejuÃ­zo. Ã‰ hora de resolver.</p>
+    <span class="section-label">😩 O problema</span>
+    <h2 class="section-title">Seu comércio ainda sofre com isso?</h2>
+    <p class="section-sub">Mercado, lojinha, distribuidora, restaurante — o caderno gera prejuízo. É hora de resolver.</p>
     <div class="dor-grid">
-      <div class="dor-card"><div class="emoji">ðŸ““</div><strong>Caderno de fiado</strong><p>Nunca sabe ao certo quanto cada cliente deve</p></div>
-      <div class="dor-card"><div class="emoji">ðŸ“¦</div><strong>Estoque no olho</strong><p>Perde venda por nÃ£o saber o que tem em estoque</p></div>
-      <div class="dor-card"><div class="emoji">ðŸ¤¯</div><strong>Sem relatÃ³rio</strong><p>NÃ£o sabe quanto faturou no mÃªs ou o que mais vende</p></div>
-      <div class="dor-card"><div class="emoji">ðŸ’¸</div><strong>Caixa bagunÃ§ado</strong><p>Dinheiro some sem saber de onde entrou ou saiu</p></div>
+      <div class="dor-card"><div class="emoji">📓</div><strong>Caderno de fiado</strong><p>Nunca sabe ao certo quanto cada cliente deve</p></div>
+      <div class="dor-card"><div class="emoji">📦</div><strong>Estoque no olho</strong><p>Perde venda por não saber o que tem em estoque</p></div>
+      <div class="dor-card"><div class="emoji">🤯</div><strong>Sem relatório</strong><p>Não sabe quanto faturou no mês ou o que mais vende</p></div>
+      <div class="dor-card"><div class="emoji">💸</div><strong>Caixa bagunçado</strong><p>Dinheiro some sem saber de onde entrou ou saiu</p></div>
     </div>
     </div>
   </div>
@@ -277,16 +318,16 @@
 <!-- FEATURES -->
 <section>
   <div class="container" style="text-align:center;">
-    <span class="section-label">âœ… Funcionalidades</span>
-    <h2 class="section-title">Tudo que seu comÃ©rcio precisa</h2>
+    <span class="section-label">✅ Funcionalidades</span>
+    <h2 class="section-title">Tudo que seu comércio precisa</h2>
     <p class="section-sub">Sistema completo, simples de usar. Funciona no seu computador, sem internet.</p>
     <div class="feat-grid">
-      <div class="feat-card"><span class="feat-icon">ðŸ›’</span><h3>Pedidos rÃ¡pidos</h3><p>Registre pedidos com cÃ³digo de barras ou busca por nome. Fecha em segundos com dinheiro, pix, cartÃ£o ou fiado.</p></div>
-      <div class="feat-card"><span class="feat-icon">ðŸ“¦</span><h3>Estoque automÃ¡tico</h3><p>A cada pedido fechado o estoque baixa sozinho. Alerta quando o produto estÃ¡ acabando.</p></div>
-      <div class="feat-card"><span class="feat-icon">ðŸ“‹</span><h3>Fiado organizado</h3><p>Veja quanto cada cliente deve, registre pagamentos parciais e controle o limite de crÃ©dito.</p></div>
-      <div class="feat-card"><span class="feat-icon">ðŸ’°</span><h3>Caixa do dia</h3><p>Acompanhe entradas e saÃ­das. Saldo em tempo real separado por forma de pagamento.</p></div>
-      <div class="feat-card"><span class="feat-icon">ðŸ“Š</span><h3>RelatÃ³rio por email</h3><p>RelatÃ³rio do dia enviado direto pro seu email ao fechar o caixa. Sem precisar estar no computador.</p></div>
-      <div class="feat-card"><span class="feat-icon">ðŸ‘¥</span><h3>Perfis de acesso</h3><p>Admin vÃª tudo e controla o sistema. Caixa sÃ³ acessa o que precisa pro dia a dia.</p></div>
+      <div class="feat-card"><span class="feat-icon">🛒</span><h3>Pedidos rápidos</h3><p>Registre pedidos com código de barras ou busca por nome. Fecha em segundos com dinheiro, pix, cartão ou fiado.</p></div>
+      <div class="feat-card"><span class="feat-icon">📦</span><h3>Estoque automático</h3><p>A cada pedido fechado o estoque baixa sozinho. Alerta quando o produto está acabando.</p></div>
+      <div class="feat-card"><span class="feat-icon">📋</span><h3>Fiado organizado</h3><p>Veja quanto cada cliente deve, registre pagamentos parciais e controle o limite de crédito.</p></div>
+      <div class="feat-card"><span class="feat-icon">💰</span><h3>Caixa do dia</h3><p>Acompanhe entradas e saídas. Saldo em tempo real separado por forma de pagamento.</p></div>
+      <div class="feat-card"><span class="feat-icon">📊</span><h3>Relatório por email</h3><p>Relatório do dia enviado direto pro seu email ao fechar o caixa. Sem precisar estar no computador.</p></div>
+      <div class="feat-card"><span class="feat-icon">👥</span><h3>Perfis de acesso</h3><p>Admin vê tudo e controla o sistema. Caixa só acessa o que precisa pro dia a dia.</p></div>
     </div>
   </div>
 </section>
@@ -294,32 +335,32 @@
 <!-- COMO FUNCIONA -->
 <section class="how">
   <div class="container" style="text-align:center;">
-    <span class="section-label">âš™ï¸ Como funciona</span>
+    <span class="section-label">⚙️ Como funciona</span>
     <h2 class="section-title">Instala uma vez, usa pra sempre</h2>
-    <p class="section-sub">InstalaÃ§Ã£o simples. VocÃª sÃ³ comeÃ§a a usar.</p>
+    <p class="section-sub">Instalação simples. Você só começa a usar.</p>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3>Instala o Node.js</h3><p>Programa gratuito, instalador simples. Clica e avanÃ§a â€” como qualquer software.</p></div>
-      <div class="step"><div class="step-num">2</div><h3>Copia o sistema</h3><p>Cola a pasta no computador e executa o <strong style="color:var(--cyan)">ATUALIZAR.bat</strong> uma vez sÃ³.</p></div>
-      <div class="step"><div class="step-num">3</div><h3>Liga e usa</h3><p>Clica no <strong style="color:var(--green)">INICIAR.bat</strong> e abre no navegador. Outros PCs da rede tambÃ©m acessam.</p></div>
-      <div class="step"><div class="step-num">4</div><h3>Sem internet</h3><p>Tudo funciona offline. SÃ³ o relatÃ³rio por email precisa de conexÃ£o na hora do envio.</p></div>
+      <div class="step"><div class="step-num">1</div><h3>Instala o Node.js</h3><p>Programa gratuito, instalador simples. Clica e avança — como qualquer software.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Copia o sistema</h3><p>Cola a pasta no computador e executa o <strong style="color:var(--cyan)">ATUALIZAR.bat</strong> uma vez só.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Liga e usa</h3><p>Clica no <strong style="color:var(--green)">INICIAR.bat</strong> e abre no navegador. Outros PCs da rede também acessam.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Sem internet</h3><p>Tudo funciona offline. Só o relatório por email precisa de conexão na hora do envio.</p></div>
     </div>
   </div>
 </section>
-<!-- VÃDEO -->
+<!-- VÍDEO -->
 <section id="video" style="padding:70px 20px;text-align:center;">
   <div class="container">
-    <span class="section-label">â–¶ï¸ Veja funcionando</span>
-    <h2 class="section-title">O sistema em aÃ§Ã£o</h2>
-    <p class="section-sub">Veja como Ã© simples registrar um pedido, controlar o estoque e fechar o caixa.</p>
+    <span class="section-label">▶️ Veja funcionando</span>
+    <h2 class="section-title">O sistema em ação</h2>
+    <p class="section-sub">Veja como é simples registrar um pedido, controlar o estoque e fechar o caixa.</p>
 
-    <!-- QUANDO TIVER O VÃDEO: substitua o bloco abaixo por:
+    <!-- QUANDO TIVER O VÍDEO: substitua o bloco abaixo por:
     <div style="max-width:720px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid rgba(0,212,255,.3);">
       <iframe width="100%" height="405" src="https://www.youtube.com/embed/SEU_ID" frameborder="0" allowfullscreen></iframe>
     </div>
     -->
     <!-- Player do YouTube -->
     <div style="max-width:720px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid rgba(0,212,255,.3);box-shadow:0 0 40px rgba(0,212,255,.15);">
-      <iframe width="100%" height="405" src="https://www.youtube.com/embed/G_fOsaz_J24" title="Caah Gestão â€” DemonstraÃ§Ã£o" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
+      <iframe width="100%" height="405" src="https://www.youtube.com/embed/G_fOsaz_J24" title="Caah Gest�o — Demonstração" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
     </div>
   </div>
 </section>
@@ -331,26 +372,26 @@
 
       <!-- Texto -->
       <div>
-        <span class="section-label">ðŸ”’ Seus dados</span>
-        <h2 class="section-title" style="margin-bottom:14px;">Seus dados sÃ£o<br><span style="color:var(--green);text-shadow:0 0 12px rgba(57,255,20,.5)">sempre seus.</span></h2>
+        <span class="section-label">🔒 Seus dados</span>
+        <h2 class="section-title" style="margin-bottom:14px;">Seus dados são<br><span style="color:var(--green);text-shadow:0 0 12px rgba(57,255,20,.5)">sempre seus.</span></h2>
         <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:24px;">
-          Diferente de sistemas na nuvem, tudo fica salvo <strong style="color:var(--text)">no seu prÃ³prio computador</strong>. Seus produtos, clientes, pedidos e histÃ³rico â€” ninguÃ©m mais tem acesso.
+          Diferente de sistemas na nuvem, tudo fica salvo <strong style="color:var(--text)">no seu próprio computador</strong>. Seus produtos, clientes, pedidos e histórico — ninguém mais tem acesso.
         </p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
           <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);">
-            <span style="color:var(--green);font-weight:700;font-size:16px;">âœ“</span>
-            Dados ficam no seu PC, nÃ£o em servidor de terceiros
+            <span style="color:var(--green);font-weight:700;font-size:16px;">✓</span>
+            Dados ficam no seu PC, não em servidor de terceiros
           </li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);">
-            <span style="color:var(--green);font-weight:700;font-size:16px;">âœ“</span>
-            Funciona sem internet â€” sem depender de nada externo
+            <span style="color:var(--green);font-weight:700;font-size:16px;">✓</span>
+            Funciona sem internet — sem depender de nada externo
           </li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);">
-            <span style="color:var(--green);font-weight:700;font-size:16px;">âœ“</span>
-            Se pausar o plano, seus dados continuam lÃ¡ â€” intactos
+            <span style="color:var(--green);font-weight:700;font-size:16px;">✓</span>
+            Se pausar o plano, seus dados continuam lá — intactos
           </li>
           <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);">
-            <span style="color:var(--green);font-weight:700;font-size:16px;">âœ“</span>
+            <span style="color:var(--green);font-weight:700;font-size:16px;">✓</span>
             Ao renovar, tudo volta exatamente como estava
           </li>
         </ul>
@@ -358,19 +399,19 @@
 
       <!-- Card visual -->
       <div style="background:var(--card);border:1px solid rgba(57,255,20,.2);border-radius:16px;padding:28px;box-shadow:0 0 30px rgba(57,255,20,.08);">
-        <div style="font-size:36px;margin-bottom:16px;">ðŸ—„ï¸</div>
+        <div style="font-size:36px;margin-bottom:16px;">🗄️</div>
         <h3 style="color:var(--white);font-size:17px;margin-bottom:10px;">Banco de dados local</h3>
         <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px;">
-          Testamos: com a licenÃ§a expirada, os dados ficam 100% preservados. Ao renovar, tudo volta â€” produtos, clientes, pedidos, histÃ³rico completo.
+          Testamos: com a licença expirada, os dados ficam 100% preservados. Ao renovar, tudo volta — produtos, clientes, pedidos, histórico completo.
         </p>
         <div style="background:rgba(57,255,20,.08);border:1px solid rgba(57,255,20,.2);border-radius:10px;padding:14px 16px;">
           <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;">
-            <span style="color:var(--muted);">LicenÃ§a expirada</span>
-            <span style="color:var(--green);font-weight:700;">Dados: âœ… intactos</span>
+            <span style="color:var(--muted);">Licença expirada</span>
+            <span style="color:var(--green);font-weight:700;">Dados: ✅ intactos</span>
           </div>
           <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
-            <span style="color:var(--muted);">ApÃ³s renovaÃ§Ã£o</span>
-            <span style="color:var(--green);font-weight:700;">Tudo igual: âœ…</span>
+            <span style="color:var(--muted);">Após renovação</span>
+            <span style="color:var(--green);font-weight:700;">Tudo igual: ✅</span>
           </div>
         </div>
       </div>
@@ -380,17 +421,17 @@
 </section>
 
 <section id="preco">  <div class="container" style="text-align:center;">
-    <span class="section-label">ðŸ’° Plano</span>
+    <span class="section-label">💰 Plano</span>
     <h2 class="section-title">Um plano simples e transparente</h2>
-    <p class="section-sub">Sem taxa de instalaÃ§Ã£o. Sem surpresas.</p>
+    <p class="section-sub">Sem taxa de instalação. Sem surpresas.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:760px;margin:0 auto;">
 
-      <!-- Plano PadrÃ£o -->
+      <!-- Plano Padrão -->
       <div class="preco-wrapper" style="border-color:rgba(0,212,255,.4);box-shadow:0 0 30px rgba(0,212,255,.1);">
-        <div class="preco-badge" style="background:var(--cyan);color:#050d14;">PADRÃƒO</div>
+        <div class="preco-badge" style="background:var(--cyan);color:#050d14;">PADRÃO</div>
         <div class="preco-valor" style="color:var(--cyan);text-shadow:0 0 20px rgba(0,212,255,.5);">R$39,99</div>
-        <div class="preco-periodo">por mÃªs</div>
+        <div class="preco-periodo">por mês</div>
 
         <div style="margin:12px 0 20px;padding:10px 14px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:10px;text-align:center;">
           <span style="font-size:12px;color:var(--muted);">ou pague </span>
@@ -399,23 +440,23 @@
         </div>
 
         <ul class="preco-lista">
-          <li><span class="check">âœ“</span> Sistema completo no seu computador</li>
-          <li><span class="check">âœ“</span> Pedidos, estoque, fiado e caixa</li>
-          <li><span class="check">âœ“</span> RelatÃ³rio diÃ¡rio por email</li>
-          <li><span class="check">âœ“</span> Funciona sem internet (offline)</li>
-          <li><span class="check">âœ“</span> Acesso para admin + caixa</li>
-          <li><span class="check">âœ“</span> InstalaÃ§Ã£o inclusa</li>
+          <li><span class="check">✓</span> Sistema completo no seu computador</li>
+          <li><span class="check">✓</span> Pedidos, estoque, fiado e caixa</li>
+          <li><span class="check">✓</span> Relatório diário por email</li>
+          <li><span class="check">✓</span> Funciona sem internet (offline)</li>
+          <li><span class="check">✓</span> Acesso para admin + caixa</li>
+          <li><span class="check">✓</span> Instalação inclusa</li>
         </ul>
         <a href="https://wa.me/5511985079997?text=Oi!%20Quero%20o%20plano%20padr%C3%A3o%20por%20R%2439%2C99%2Fm%C3%AAs!" class="btn-primary" style="width:100%;justify-content:center;background:var(--cyan);color:#050d14;box-shadow:0 0 16px rgba(0,212,255,.4);">
-          ðŸ’¬ Quero este plano
+          💬 Quero este plano
         </a>
       </div>
 
       <!-- Plano Personalizado -->
       <div class="preco-wrapper">
-        <div class="preco-badge">ðŸŒŸ MAIS COMPLETO</div>
+        <div class="preco-badge">🌟 MAIS COMPLETO</div>
         <div class="preco-valor">R$44,99</div>
-        <div class="preco-periodo">por mÃªs</div>
+        <div class="preco-periodo">por mês</div>
 
         <div style="margin:12px 0 20px;padding:10px 14px;background:rgba(57,255,20,.08);border:1px solid rgba(57,255,20,.2);border-radius:10px;text-align:center;">
           <span style="font-size:12px;color:var(--muted);">ou pague </span>
@@ -424,26 +465,26 @@
         </div>
 
         <ul class="preco-lista">
-          <li><span class="check">âœ“</span> Sistema completo no seu computador</li>
-          <li><span class="check">âœ“</span> Pedidos, estoque, fiado e caixa</li>
-          <li><span class="check">âœ“</span> RelatÃ³rio diÃ¡rio por email</li>
-          <li><span class="check">âœ“</span> Funciona sem internet (offline)</li>
-          <li><span class="check">âœ“</span> Acesso para admin + caixa</li>
-          <li><span class="check">âœ“</span> InstalaÃ§Ã£o + treinamento incluso</li>
+          <li><span class="check">✓</span> Sistema completo no seu computador</li>
+          <li><span class="check">✓</span> Pedidos, estoque, fiado e caixa</li>
+          <li><span class="check">✓</span> Relatório diário por email</li>
+          <li><span class="check">✓</span> Funciona sem internet (offline)</li>
+          <li><span class="check">✓</span> Acesso para admin + caixa</li>
+          <li><span class="check">✓</span> Instalação + treinamento incluso</li>
           <li style="display:block;padding:10px 0;">
             <div style="display:flex;align-items:flex-start;gap:10px;">
-              <span style="color:var(--yellow);font-size:18px;line-height:1.2;">âœ¦</span>
+              <span style="color:var(--yellow);font-size:18px;line-height:1.2;">✦</span>
               <div>
-                <strong style="color:var(--yellow);font-size:14px;display:block;">Sistema com a cara do seu negÃ³cio</strong>
+                <strong style="color:var(--yellow);font-size:14px;display:block;">Sistema com a cara do seu negócio</strong>
                 <span style="font-size:12px;color:var(--muted);margin-top:4px;display:block;line-height:1.6;">
-                  Sua logo, seu nome e suas cores. E ainda adaptamos funcionalidades especÃ­ficas pro seu tipo de comÃ©rcio â€” mesas para restaurante, controle de comandas, categorias personalizadas e muito mais.</span>
+                  Sua logo, seu nome e suas cores. E ainda adaptamos funcionalidades específicas pro seu tipo de comércio — mesas para restaurante, controle de comandas, categorias personalizadas e muito mais.</span>
                 </span>
               </div>
             </div>
           </li>
         </ul>
         <a href="https://wa.me/5511985079997?text=Oi!%20Quero%20o%20plano%20personalizado%20por%20R%2444%2C99%2Fm%C3%AAs!" class="btn-primary" style="width:100%;justify-content:center;">
-          ðŸ’¬ Quero este plano
+          💬 Quero este plano
         </a>
       </div>
 
@@ -454,24 +495,23 @@
 <!-- CTA -->
 <section class="cta-section">
   <div class="container">
-    <span class="section-label">ðŸš€ ComeÃ§ar</span>
-    <h2 class="section-title">Pronto para organizar seu comÃ©rcio?</h2>
-    <p class="section-sub" style="text-align:center;">Assistiu ao vÃ­deo e ficou interessado? Chama no WhatsApp!</p>
+    <span class="section-label">🚀 Começar</span>
+    <h2 class="section-title">Pronto para organizar seu comércio?</h2>
+    <p class="section-sub" style="text-align:center;">Assistiu ao vídeo e ficou interessado? Chama no WhatsApp!</p>
     <div class="cta-box">
-      <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Chama no WhatsApp para assinar, tirar dÃºvidas ou saber mais. Resposta rÃ¡pida, sem burocracia.</p>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Chama no WhatsApp para assinar, tirar dúvidas ou saber mais. Resposta rápida, sem burocracia.</p>
       <a href="https://wa.me/5511985079997?text=Oi!%20Vi%20o%20sistema%20para%20distribuidoras%20e%20quero%20saber%20mais!" class="whats-btn">
-        ðŸ’¬ Falar pelo WhatsApp
+        💬 Falar pelo WhatsApp
       </a>
-      <p class="cta-hint">Resposta rÃ¡pida Â· Sem enrolaÃ§Ã£o</p>
+      <p class="cta-hint">Resposta rápida · Sem enrolação</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <strong>Caah Gestão</strong> â€” Desenvolvido por <strong>Carolina Rocha</strong> Â· R$ 39,99/mÃªs
+  <strong>Caah Gest�o</strong> — Desenvolvido por <strong>Carolina Rocha</strong> · R$ 39,99/mês
 </footer>
 
 </body>
 </html>
-
 
