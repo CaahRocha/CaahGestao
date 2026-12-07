@@ -391,6 +391,13 @@ export default function NovoPedido() {
                   </div>
 
                   {/* Produto selecionado + quantidade */}
+                  {/* Aviso de estoque baixo — não bloqueia o pedido */}
+                  {produtoSelecionado && produtoSelecionado.estoque_atual < quantidade && (
+                    <div className="alert alert-warning" style={{ marginTop: '8px' }}>
+                      ⚠️ Estoque insuficiente. Disponível: {produtoSelecionado.estoque_atual} {produtoSelecionado.unidade}. O pedido será registrado mesmo assim.
+                    </div>
+                  )}
+
                   {produtoSelecionado && (
                     <div style={{ marginTop: '12px', display: 'flex', gap: '10px', alignItems: 'flex-end' }}>
                       <div style={{ flex: 1, background: 'var(--primary-light)', padding: '10px 14px', borderRadius: 'var(--radius)' }}>
@@ -408,6 +415,7 @@ export default function NovoPedido() {
                           step="1"
                           value={quantidade}
                           onChange={e => setQuantidade(e.target.value)}
+                          onFocus={e => e.target.select()}
                           onKeyDown={e => e.key === 'Enter' && adicionarProduto()}
                           autoFocus
                         />
@@ -477,6 +485,7 @@ export default function NovoPedido() {
                         step="1"
                         value={qtdAvulso}
                         onChange={e => setQtdAvulso(e.target.value.replace(/[^0-9]/g, ''))}
+                        onFocus={e => e.target.select()}
                       />
                     </div>
                     <div className="form-group">

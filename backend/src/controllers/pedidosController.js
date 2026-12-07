@@ -98,9 +98,8 @@ const adicionarItem = (req, res) => {
   if (!produto) return res.status(404).json({ erro: 'Produto não encontrado' });
 
   if (produto.estoque_atual < quantidade) {
-    return res.status(400).json({
-      erro: `Estoque insuficiente. Disponível: ${produto.estoque_atual} ${produto.unidade}`
-    });
+    // Avisa mas não bloqueia — estoque pode estar desatualizado
+    // O estoque ficará negativo e o admin verá no relatório de estoque
   }
 
   // Verificar se produto já está no pedido (mescla quantidade)
