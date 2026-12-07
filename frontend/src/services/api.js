@@ -80,7 +80,8 @@ export const produtosService = {
   editar: (id, dados) => api.put(`/produtos/${id}`, dados),
   desativar: (id) => api.delete(`/produtos/${id}`),
   listarCategorias: () => api.get('/produtos/categorias'),
-  criarCategoria: (nome) => api.post('/produtos/categorias', { nome })
+  criarCategoria: (nome) => api.post('/produtos/categorias', { nome }),
+  excluirCategoria: (id) => api.delete(`/produtos/categorias/${id}`)
 };
 
 // ==================== CLIENTES ====================

@@ -180,9 +180,17 @@ const criarLicencaInicial = () => {
   }
 };
 
-// Criar categorias padrão
+// Criar categorias padrão genéricas (funciona pra qualquer comércio)
 const criarCategoriasPadrao = () => {
-  const categorias = ['Bebidas Alcoólicas', 'Bebidas Não Alcoólicas', 'Cigarros', 'Tabacos', 'Artigos de Fumo', 'Outros'];
+  const categorias = [
+    'Alimentação',
+    'Bebidas',
+    'Limpeza',
+    'Higiene Pessoal',
+    'Frios e Laticínios',
+    'Mercearia',
+    'Outros'
+  ];
   const inserir = db.prepare('INSERT OR IGNORE INTO categorias (nome) VALUES (?)');
   categorias.forEach(cat => inserir.run(cat));
   console.log('✅ Categorias padrão criadas!');
@@ -245,7 +253,12 @@ const migracoes = () => {
     }
   } catch (e) { console.log('Migração debito/credito erro:', e.message); db.pragma('foreign_keys = ON'); }
 
-  // Tabela de configurações do sistema
+  // Migração: adicionar categorias genéricas para ControleMais
+  try {
+    const novas = ['Alimentação', 'Bebidas', 'Limpeza', 'Higiene Pessoal', 'Frios e Laticínios', 'Mercearia'];
+    const inserir = db.prepare('INSERT OR IGNORE INTO categorias (nome) VALUES (?)');
+    novas.forEach(c => inserir.run(c));
+  } catch (e) { /* categorias já existem */ }
   db.exec(`
     CREATE TABLE IF NOT EXISTS configuracoes (
       id   INTEGER PRIMARY KEY AUTOINCREMENT,

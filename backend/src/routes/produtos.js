@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const { listar, buscarPorId, criar, editar, desativar, listarCategorias, criarCategoria } = require('../controllers/produtosController');
+const { listar, buscarPorId, criar, editar, desativar, listarCategorias, criarCategoria, excluirCategoria } = require('../controllers/produtosController');
 const { verificarToken, apenasAdmin } = require('../middleware/auth');
 
 router.use(verificarToken);
@@ -7,6 +7,7 @@ router.use(verificarToken);
 // Categorias
 router.get('/categorias', listarCategorias);
 router.post('/categorias', apenasAdmin, criarCategoria);
+router.delete('/categorias/:id', apenasAdmin, excluirCategoria);
 
 // Produtos
 router.get('/', listar);

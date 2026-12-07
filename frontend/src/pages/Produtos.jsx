@@ -15,8 +15,7 @@ export default function Produtos() {
   const [erro, setErro] = useState('');
   const [salvando, setSalvando] = useState(false);
   const [novaCategoria, setNovaCategoria] = useState('');
-  const [form, setForm] = useState({
-    codigo: '', nome: '', categoria_id: '', unidade: 'UN',
+  const [form, setForm] = useState({    codigo: '', nome: '', categoria_id: '', unidade: 'UN',
     preco_custo: '', preco_venda: '', estoque_atual: '', estoque_minimo: ''
   });
 
@@ -108,6 +107,17 @@ export default function Produtos() {
       await produtosService.criarCategoria(novaCategoria);
       setNovaCategoria('');
       setModalCategoria(false);
+      const cats = await produtosService.listarCategorias();
+      setCategorias(cats);
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  const handleExcluirCategoria = async (cat) => {
+    if (!confirm(`Excluir a categoria "${cat.nome}"?`)) return;
+    try {
+      await produtosService.excluirCategoria(cat.id);
       const cats = await produtosService.listarCategorias();
       setCategorias(cats);
     } catch (err) {
@@ -303,9 +313,22 @@ export default function Produtos() {
             <form onSubmit={handleCriarCategoria}>
               <div className="modal-body">
                 <div className="form-group">
-                  <label className="form-label">Nome da Categoria *</label>
+                  <label className="form-label">Nova Categoria *</label>
                   <input className="form-control" value={novaCategoria} onChange={e => setNovaCategoria(e.target.value)} required autoFocus />
                 </div>
+                {categorias.length > 0 && (
+                  <div style={{ marginTop: '14px' }}>
+                    <label className="form-label">Categorias cadastradas</label>
+                    <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 'var(--radius)' }}>
+                      {categorias.map(c => (
+                        <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', borderBottom: '1px solid var(--border)' }}>
+                          <span style={{ fontSize: '13px' }}>{c.nome}</span>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => handleExcluirCategoria(c)}>✕</button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="modal-footer">
                 <button type="button" className="btn btn-ghost" onClick={() => setModalCategoria(false)}>Cancelar</button>

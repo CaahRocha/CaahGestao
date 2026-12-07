@@ -168,4 +168,13 @@ const criarCategoria = (req, res) => {
   res.status(201).json({ id: resultado.lastInsertRowid, mensagem: 'Categoria criada com sucesso' });
 };
 
-module.exports = { listar, buscarPorId, criar, editar, desativar, listarCategorias, criarCategoria };
+// Excluir categoria
+const excluirCategoria = (req, res) => {
+  const { id } = req.params;
+  const emUso = db.prepare('SELECT id FROM produtos WHERE categoria_id = ? AND ativo = 1 LIMIT 1').get(id);
+  if (emUso) return res.status(400).json({ erro: 'Categoria em uso por produtos. Remova os produtos antes.' });
+  db.prepare('DELETE FROM categorias WHERE id = ?').run(id);
+  res.json({ mensagem: 'Categoria removida' });
+};
+
+module.exports = { listar, buscarPorId, criar, editar, desativar, listarCategorias, criarCategoria, excluirCategoria };
