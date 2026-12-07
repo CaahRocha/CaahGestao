@@ -21,28 +21,28 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
     *{margin:0;padding:0;box-sizing:border-box;}
     :root{
-      --green:#39ff14;--cyan:#00d4ff;--yellow:#ffe44d;
+      --green:#FFB300;--cyan:#00d4ff;--yellow:#ffe44d;
       --bg:#07101d;--bg2:#0d1a2b;--card:#0f1f33;
       --border:rgba(0,212,255,.18);--text:#e2e8f0;--muted:#7a9ab8;--white:#ffffff;
     }
     html{scroll-behavior:smooth;}
     body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
     .container{max-width:1000px;margin:0 auto;padding:0 20px;}
-    .neon-green{color:var(--green);text-shadow:0 0 12px var(--green);}
+    .neon-green{color:var(--green);text-shadow:0 0 12px rgba(255,179,0,.8);}
     nav{position:sticky;top:0;z-index:100;background:rgba(7,16,29,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
     .nav-logo{display:flex;align-items:center;gap:10px;}
     .nav-logo img{width:40px;height:40px;object-fit:contain;border-radius:8px;}
     .nav-logo span{font-weight:800;font-size:15px;color:var(--white);}
-    .nav-btn{background:var(--green);color:#050d14;padding:8px 20px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;transition:box-shadow .2s;box-shadow:0 0 14px rgba(57,255,20,.35);}
-    .nav-btn:hover{box-shadow:0 0 24px rgba(57,255,20,.65);}
+    .nav-btn{background:var(--green);color:#050d14;padding:8px 20px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;transition:box-shadow .2s;box-shadow:0 0 14px rgba(255,179,0,.35);}
+    .nav-btn:hover{box-shadow:0 0 24px rgba(255,179,0,.65);}
     .hero{padding:80px 20px 90px;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(26,86,219,.22) 0%,transparent 70%);}
     .hero-icon{margin-bottom:28px;display:inline-block;}
     .hero-icon img{width:110px;height:110px;object-fit:contain;border-radius:16px;box-shadow:0 0 30px rgba(255,255,255,.15);}
     .hero h1{font-size:clamp(32px,6vw,56px);font-weight:900;line-height:1.1;color:var(--white);margin-bottom:18px;}
     .hero p{font-size:clamp(15px,2.5vw,18px);color:var(--muted);max-width:560px;margin:0 auto 36px;}
     .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#050d14;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;transition:all .2s;box-shadow:0 0 20px rgba(57,255,20,.4);}
-    .btn-primary:hover{box-shadow:0 0 36px rgba(57,255,20,.7);transform:translateY(-2px);}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#050d14;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;transition:all .2s;box-shadow:0 0 20px rgba(255,179,0,.4);}
+    .btn-primary:hover{box-shadow:0 0 36px rgba(255,179,0,.7);transform:translateY(-2px);}
     .btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cyan);border:1.5px solid rgba(0,212,255,.4);padding:14px 28px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;transition:all .2s;}
     .btn-secondary:hover{background:rgba(0,212,255,.08);border-color:var(--cyan);}
     section{padding:70px 20px;}
@@ -64,12 +64,12 @@
     .how{background:var(--bg2);}
     .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
     .step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 20px;text-align:center;}
-    .step-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(57,255,20,.2));border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:var(--cyan);margin:0 auto 14px;box-shadow:0 0 14px rgba(0,212,255,.3);}
+    .step-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(255,179,0,.2));border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:var(--cyan);margin:0 auto 14px;box-shadow:0 0 14px rgba(0,212,255,.3);}
     .step h3{font-size:15px;color:var(--white);margin-bottom:8px;font-weight:700;}
     .step p{font-size:13px;color:var(--muted);}
-    .preco-wrapper{max-width:460px;margin:0 auto;background:var(--card);border:2px solid var(--green);border-radius:20px;padding:40px 36px;text-align:center;box-shadow:0 0 40px rgba(57,255,20,.15);position:relative;}
+    .preco-wrapper{max-width:460px;margin:0 auto;background:var(--card);border:2px solid var(--green);border-radius:20px;padding:40px 36px;text-align:center;box-shadow:0 0 40px rgba(255,179,0,.15);position:relative;}
     .preco-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#050d14;padding:4px 20px;border-radius:20px;font-size:12px;font-weight:800;white-space:nowrap;}
-    .preco-valor{font-size:60px;font-weight:900;color:var(--green);line-height:1;text-shadow:0 0 20px rgba(57,255,20,.5);}
+    .preco-valor{font-size:60px;font-weight:900;color:var(--green);line-height:1;text-shadow:0 0 20px rgba(255,179,0,.5);}
     .preco-periodo{font-size:16px;color:var(--muted);margin-bottom:28px;}
     .preco-lista{list-style:none;text-align:left;margin-bottom:32px;display:flex;flex-direction:column;gap:12px;}
     .preco-lista li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);}
@@ -168,7 +168,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto;">
       <div>
         <span class="section-label">🔒 Seus dados</span>
-        <h2 class="section-title" style="margin-bottom:14px;">Seus dados são<br><span style="color:var(--green);text-shadow:0 0 12px rgba(57,255,20,.5)">sempre seus.</span></h2>
+        <h2 class="section-title" style="margin-bottom:14px;">Seus dados são<br><span style="color:var(--green);text-shadow:0 0 12px rgba(255,179,0,.5)">sempre seus.</span></h2>
         <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:24px;">Diferente de sistemas na nuvem, tudo fica salvo <strong style="color:var(--text)">no seu próprio computador</strong>. Seus produtos, clientes, pedidos e histórico — ninguém mais tem acesso.</p>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
           <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);"><span style="color:var(--green);font-weight:700;font-size:16px;">✓</span>Dados ficam no seu PC, não em servidor de terceiros</li>
@@ -177,11 +177,11 @@
           <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);"><span style="color:var(--green);font-weight:700;font-size:16px;">✓</span>Ao renovar, tudo volta exatamente como estava</li>
         </ul>
       </div>
-      <div style="background:var(--card);border:1px solid rgba(57,255,20,.2);border-radius:16px;padding:28px;box-shadow:0 0 30px rgba(57,255,20,.08);">
+      <div style="background:var(--card);border:1px solid rgba(255,179,0,.2);border-radius:16px;padding:28px;box-shadow:0 0 30px rgba(255,179,0,.08);">
         <div style="font-size:36px;margin-bottom:16px;">🗄️</div>
         <h3 style="color:var(--white);font-size:17px;margin-bottom:10px;">Banco de dados local</h3>
         <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px;">Testamos: com a licença expirada, os dados ficam 100% preservados. Ao renovar, tudo volta — produtos, clientes, pedidos, histórico completo.</p>
-        <div style="background:rgba(57,255,20,.08);border:1px solid rgba(57,255,20,.2);border-radius:10px;padding:14px 16px;">
+        <div style="background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.2);border-radius:10px;padding:14px 16px;">
           <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;"><span style="color:var(--muted);">Licença expirada</span><span style="color:var(--green);font-weight:700;">Dados: ✅ intactos</span></div>
           <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;"><span style="color:var(--muted);">Após renovação</span><span style="color:var(--green);font-weight:700;">Tudo igual: ✅</span></div>
         </div>
@@ -219,7 +219,7 @@
         <div class="preco-badge">🌟 MAIS COMPLETO</div>
         <div class="preco-valor">R$44,99</div>
         <div class="preco-periodo">por mês</div>
-        <div style="margin:12px 0 20px;padding:10px 14px;background:rgba(57,255,20,.08);border:1px solid rgba(57,255,20,.2);border-radius:10px;text-align:center;">
+        <div style="margin:12px 0 20px;padding:10px 14px;background:rgba(255,179,0,.08);border:1px solid rgba(255,179,0,.2);border-radius:10px;text-align:center;">
           <span style="font-size:12px;color:var(--muted);">ou pague </span><strong style="color:var(--green);font-size:16px;">R$124,99</strong><span style="font-size:12px;color:var(--muted);"> por 3 meses</span>
         </div>
         <ul class="preco-lista">
