@@ -200,7 +200,13 @@ export default function Produtos() {
                       <td>{formatarMoeda(p.preco_custo)}</td>
                       <td><strong>{formatarMoeda(p.preco_venda)}</strong></td>
                       <td>
-                        <span className={`badge ${p.estoque_atual <= p.estoque_minimo && p.estoque_minimo > 0 ? 'badge-warning' : 'badge-gray'}`}>
+                        <span className={`badge ${
+                          p.estoque_atual <= 0
+                            ? 'badge-danger'
+                            : p.estoque_atual <= p.estoque_minimo && p.estoque_minimo > 0
+                              ? 'badge-warning'
+                              : 'badge-success'
+                        }`}>
                           {p.estoque_atual} {p.unidade}
                         </span>
                       </td>
