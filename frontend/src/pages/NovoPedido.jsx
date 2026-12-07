@@ -476,7 +476,7 @@ export default function NovoPedido() {
                         min="1"
                         step="1"
                         value={qtdAvulso}
-                        onChange={e => setQtdAvulso(e.target.value)}
+                        onChange={e => setQtdAvulso(e.target.value.replace(/[^0-9]/g, ''))}
                       />
                     </div>
                     <div className="form-group">
@@ -487,7 +487,11 @@ export default function NovoPedido() {
                         min="0.01"
                         step="0.01"
                         value={precoAvulso}
-                        onChange={e => setPrecoAvulso(e.target.value)}
+                        onChange={e => {
+                          // Só aceita números, vírgula e ponto
+                          const val = e.target.value.replace(/[^0-9.,]/g, '');
+                          setPrecoAvulso(val);
+                        }}
                         placeholder="0,00"
                       />
                     </div>
