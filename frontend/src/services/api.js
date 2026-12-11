@@ -24,8 +24,8 @@ const request = async (method, url, body = null) => {
     throw new Error('licenca_expirada');
   }
 
-  // Token expirado — redireciona para login
-  if (response.status === 401) {
+  // Token expirado — redireciona para login (somente em rotas autenticadas, não no login)
+  if (response.status === 401 && !url.includes('/auth/login')) {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
     window.location.href = '/login';

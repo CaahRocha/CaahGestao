@@ -5,13 +5,13 @@ test.describe('⚙️ Usuários', () => {
 
   test.beforeEach(async ({ page }) => {
     await login(page);
-    await page.click('text=Usuários');
+    await page.click('.nav-item:has-text("Usuários")');
     await page.waitForURL('/usuarios');
   });
 
   test('Página de usuários carrega (admin only)', async ({ page }) => {
     await expect(page.locator('.page-title')).toContainText('Usuários');
-    await expect(page.locator('text=+ Novo Usuário')).toBeVisible();
+    await expect(page.getByRole('button', { name: '+ Novo Usuário' })).toBeVisible();
   });
 
   test('Lista usuários existentes', async ({ page }) => {
@@ -20,23 +20,27 @@ test.describe('⚙️ Usuários', () => {
   });
 
   test('Usuário admin está na lista', async ({ page }) => {
-    await expect(page.locator('text=Administrador')).toBeVisible();
-    await expect(page.locator('text=Admin')).toBeVisible();
+    // Buscar dentro da tabela especificamente
+    const tabela = page.locator('table');
+    await expect(tabela.locator('strong:has-text("Administrador")')).toBeVisible();
+  });
+
+  test('Badge admin aparece na tabela', async ({ page }) => {
+    const tabela = page.locator('table');
+    await expect(tabela.locator('.badge-info').first()).toBeVisible();
   });
 
   test('Caixa não acessa página de usuários', async ({ page }) => {
-    // Logout e login como caixa
     await page.click('button.logout-btn');
     await page.waitForURL('/login');
+    await page.evaluate(() => localStorage.clear());
 
     await page.fill('input[type="text"]', 'caixa');
     await page.fill('input[type="password"]', 'caixa123');
     await page.click('button[type="submit"]');
     await page.waitForURL('/');
 
-    // Tentar acessar diretamente
     await page.goto('/usuarios');
-    // Deve redirecionar para início (sem permissão)
     await expect(page).not.toHaveURL('/usuarios');
   });
 

@@ -9,7 +9,8 @@ module.exports = defineConfig({
   fullyParallel: false,
   workers: 1,
 
-  retries: 1,
+  // Sem retry — testes com banco de dados não devem repetir (cria dados duplicados)
+  retries: 0,
   reporter: [['html', { outputFolder: 'relatorio-html' }], ['list']],
 
   use: {

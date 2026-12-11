@@ -78,7 +78,47 @@ export default function Configuracoes() {
 
         <form onSubmit={handleSalvar} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
-          {/* ── Email de destino ── */}
+          {/* ── Dados do PIX ── */}
+          <div className="card">
+            <div className="card-header">
+              <span className="card-title">📲 Dados do PIX</span>
+            </div>
+            <p style={{ fontSize: '13px', color: 'var(--text-light)', marginBottom: '16px' }}>
+              Configure sua chave PIX para exibir o QR Code automaticamente quando o cliente pagar via PIX.
+            </p>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Chave PIX</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="CPF, CNPJ, email, telefone ou chave aleatória"
+                  value={config.pix_chave || ''}
+                  onChange={e => setConfig({ ...config, pix_chave: e.target.value })}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Nome do favorecido</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Como aparece no PIX"
+                  value={config.pix_nome || ''}
+                  onChange={e => setConfig({ ...config, pix_nome: e.target.value })}
+                />
+              </div>
+            </div>
+            {config.pix_chave && (
+              <div style={{ textAlign: 'center', marginTop: '8px' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-light)', marginBottom: '8px' }}>Pré-visualização do QR Code:</p>
+                <img
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(config.pix_chave)}`}
+                  alt="QR Code PIX"
+                  style={{ width: '120px', height: '120px', borderRadius: '8px', border: '1px solid var(--border)' }}
+                />
+              </div>
+            )}
+          </div>
           <div className="card">
             <div className="card-header">
               <span className="card-title">📧 Relatório por Email</span>

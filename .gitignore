@@ -27,9 +27,10 @@ desktop.ini
 
 # Ferramentas internas (nao vai para o cliente)
 ferramentas/
-
-# Testes automatizados (somente local por enquanto)
-testes/
-TESTAR.bat
 *.suo
 *.user
+
+# Resultados e relatórios dos testes (gerados automaticamente)
+testes/test-results/
+testes/relatorio-html/
+testes/.auth/

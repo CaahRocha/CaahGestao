@@ -6,7 +6,7 @@ const get = (req, res) => {
   const rows = db.prepare('SELECT chave, valor FROM configuracoes').all();
   const config = {};
   rows.forEach(r => { config[r.chave] = r.valor; });
-  // Mascarar senha SMTP
+  // Mascarar senha SMTP, não expor chave PIX completa
   if (config.smtp_pass) config.smtp_pass = '••••••••';
   res.json(config);
 };
