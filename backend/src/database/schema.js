@@ -200,9 +200,8 @@ const criarCategoriasPadrao = () => {
 criarTabelas();
 criarUsuariosPadrao();
 criarCategoriasPadrao();
-criarLicencaInicial();
 
-// Migrações: adicionar colunas novas sem quebrar banco existente
+// Migrações (rodam antes da licença pois criam tabela configuracoes)
 const migracoes = () => {
   try {
     db.exec('ALTER TABLE produtos ADD COLUMN codigo_barras TEXT');
@@ -269,5 +268,8 @@ const migracoes = () => {
   `);
 };
 migracoes();
+
+// Licença inicial DEPOIS das migrações (configuracoes já existe aqui)
+criarLicencaInicial();
 
 module.exports = db;
