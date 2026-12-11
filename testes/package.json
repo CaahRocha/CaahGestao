@@ -1,0 +1,14 @@
+{
+  "name": "caahgestao-testes",
+  "version": "1.0.0",
+  "description": "Testes automatizados do sistema Caah Gestão",
+  "scripts": {
+    "teste":        "playwright test",
+    "teste:ui":     "playwright test --ui",
+    "teste:headed": "playwright test --headed",
+    "relatorio":    "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}
